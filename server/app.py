@@ -6,5 +6,19 @@ contracts = [{"id": 1, "contract_information": "This contract is for John and bu
 customers = ["bob","bill","john","sarah"]
 app = Flask(__name__)
 
+@app.route('/contract/<id>')
+def contract(id):
+    for contract in contracts:
+        if contract["id"] == int(id):
+            return make_response(contract["contract_information"], 200, {})
+    return make_response("", 404, {})
+
+@app.route('/customer/<customer_name>')
+def customer(customer_name):
+    for customer in customers:
+        if customer == customer_name:
+            return make_response("", 204, {})
+    return make_response("", 404, {})
+
 if __name__ == '__main__':
     app.run(port=5555, debug=True)
